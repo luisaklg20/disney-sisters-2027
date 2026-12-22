@@ -1,0 +1,23 @@
+Disney Sisters Adventure 2027 - cómo ponerla en línea gratis (GitHub Pages)
+
+1. Entra a github.com e inicia sesión (o crea una cuenta gratis).
+2. Crea un repositorio nuevo y público, por ejemplo: disney-sisters-2027
+3. En el repositorio: Add file > Upload files. Sube TODO el contenido de esta carpeta
+   (index.html, app.js, data.js, engine.js, sw.js, manifest.webmanifest, los dos iconos y la carpeta leaflet).
+4. Settings > Pages > Source: "Deploy from a branch" > Branch: main, carpeta / (root) > Save.
+5. Espera uno o dos minutos. Tu enlace será: https://TU-USUARIO.github.io/disney-sisters-2027/
+6. Abre el enlace en tu teléfono > pestaña Favoritos > "Crear grupo" > "Copiar enlace del grupo".
+   Envía ESE enlace (termina en #g=CODIGO) a tus hermanas. No necesitan cuenta.
+   Cada una elige un perfil distinto (Hermana 1, 2 o 3) y pone su nombre.
+7. En cada teléfono: abrir en Chrome > menú > "Añadir a pantalla de inicio".
+   Con internet, recorran el mapa de ambos parques una vez: lo que ya vieron queda guardado.
+
+Notas
+- El GPS solo funciona en https (GitHub Pages lo es) y si cada una da permiso.
+- El enlace normal es público: quien lo tenga abre la guía, pero no ve nada de ustedes.
+- El enlace del grupo (con #g=CODIGO) sí da acceso a lo que comparten: envíenlo solo entre ustedes.
+- La sincronización viaja cifrada en el teléfono (AES-GCM) a través del servicio gratuito ntfy.sh, que borra los
+  mensajes a las pocas horas. Es un servicio de terceros sin garantías: si falla, la app sigue funcionando sin sincronizar.
+- El GPS en vivo es opcional, se activa con una casilla y se envía como mucho cada 4 minutos.
+- PRUEBEN el grupo entre dos teléfonos antes del viaje.
+- Mapa: OpenStreetMap. Horarios y cierres revisados el 22 de diciembre de 2026; confírmenlos en la app oficial.
