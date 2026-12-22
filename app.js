@@ -5,7 +5,7 @@ var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 var byId = {}; POIS.forEach(function (p) { byId[p.id] = p; });
 var KIND = { ride: 'Atracción', food: 'Comida', photo: 'Foto', show: 'Espectáculo', rest: 'Descanso', wc: 'Baño', char: 'Personajes' };
-var PARK = { dl: 'Disneyland Park', dca: 'Disney California Adventure' };
+var PARK = { dl: 'Disneyland Park', dca: 'Disney California Adventure', out: 'Fuera de los parques' };
 var FLAG = { o: 'Oscuridad', c: 'Caídas', b: 'Movimientos bruscos', a: 'Agua', s: 'Sonidos fuertes', g: 'Giros', v: 'Alturas' };
 var TIER = { 1: 'Imprescindible', 2: 'Recomendada', 3: 'Opcional' };
 var KEY = 'dsa2027';
@@ -93,7 +93,7 @@ function fit(ids) {
   LM.invalidateSize(); LM.fitBounds(L.latLngBounds(list), { paddingTopLeft: [24, 104], paddingBottomRight: [24, 104] }); zc();
 }
 function centerOn(id) { var p = byId[id]; if (!p || !LM) return; LM.setView([p.lat, p.lng], Math.max(LM.getZoom(), 18), { animate: false }); LM.panBy([0, map.clientHeight * 0.16], { animate: false }); zc(); }
-function visible(p, num) { if (S.filters.route && num[p.id]) return true; return !!S.filters[p.k]; }
+function visible(p, num) { if (S.filters.route && num[p.id]) return true; return p.p === 'out' || !!S.filters[p.k]; }
 function drawMarks() {
   if (!LM) return;
   layMarks.clearLayers(); layExtra.clearLayers();
@@ -143,7 +143,7 @@ $('mapChips').addEventListener('click', function (e) { var b = e.target.closest(
 
 /* ---------- Ficha de un punto ---------- */
 function dots(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '●' : '<s>●</s>'; return '<span class="dots" aria-label="Intensidad ' + n + ' de 5">' + s + '</span>'; }
-function gmaps(p) { return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + p.lat + ',' + p.lng; }
+function gmaps(p) { return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + (p.q ? encodeURIComponent(p.q) : p.lat + ',' + p.lng); }
 function photos(p) { return 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(p.n + ' ' + PARK[p.p]); }
 var sheetId = null;
 function openSheet(id) {
@@ -329,9 +329,9 @@ function drawRides() {
 function drawFood() {
   var h = '<h2 class="h2">Comida</h2><p class="sub">Sitios de servicio rápido, sin reserva. Los precios son rangos estimados; el menú exacto está en la app oficial.</p>';
   h += '<div class="chips" style="margin-bottom:6px">' + chip('kind', 'all', FF.kind, 'Todos') + chip('kind', 'eco', FF.kind, 'Económicos') + chip('kind', 'fam', FF.kind, 'Snacks y postres famosos') + '</div>';
-  h += '<div class="chips" style="margin-bottom:10px">' + chip('park', 'all', FF.park, 'Ambos parques') + chip('park', 'dca', FF.park, 'California Adventure') + chip('park', 'dl', FF.park, 'Disneyland') + '</div>';
+  h += '<div class="chips" style="margin-bottom:10px">' + chip('park', 'all', FF.park, 'Ambos parques') + chip('park', 'dca', FF.park, 'California Adventure') + chip('park', 'dl', FF.park, 'Disneyland') + chip('park', 'out', FF.park, 'Afuera') + '</div>';
   h += POIS.filter(function (p) { return p.k === 'food' && (FF.park === 'all' || p.p === FF.park) && (FF.kind === 'all' || p[FF.kind]); }).map(itemRow).join('');
-  h += '<div class="card"><b>Para gastar menos</b><ul class="plain"><li>El agua con hielo es gratis en cualquier puesto de servicio rápido.</li><li>Pueden entrar con snacks y botellas de agua propias (sin vidrio).</li><li>Pidan desde la app oficial (Mobile Order) para no hacer fila; a mediodía los horarios de recogida se llenan.</li><li>Los churros y las palomitas se venden en carritos por todo el parque.</li><li>Festival of Holidays: puestos de comida de temporada en California Adventure hasta el 6 de enero.</li></ul></div>';
+  h += '<div class="card"><b>Para gastar menos</b><ul class="plain"><li>Pueden salir a comer y volver a entrar al mismo parque ese mismo día. Lleven la entrada: la escanean otra vez y comparan la foto. El McDonald\'s de Harbor Blvd queda a unos 10 minutos a pie.</li><li>El agua con hielo es gratis en cualquier puesto de servicio rápido.</li><li>Pueden entrar con snacks y botellas de agua propias (sin vidrio).</li><li>Pidan desde la app oficial (Mobile Order) para no hacer fila; a mediodía los horarios de recogida se llenan.</li><li>Los churros y las palomitas se venden en carritos por todo el parque.</li><li>Festival of Holidays: puestos de comida de temporada en California Adventure hasta el 6 de enero.</li></ul></div>';
   $('v-comida').innerHTML = h;
 }
 var syncState = 'local';
@@ -421,7 +421,7 @@ document.querySelector('main').addEventListener('change', function (e) {
   if (e.target.id === 'liveCk') { S.shareGps = e.target.checked; save(); if (S.shareGps) { if (gpsWatch == null) toggleGps(); else Sync.loc(gps); toast('Compartiendo tu GPS con el grupo.'); } else { Sync.locOff(); toast('Dejaste de compartir tu GPS.'); } return; }
   if (e.target.id === 'shareCk') { S.share = e.target.checked; changed('checkins'); toast(S.share ? 'Tus «Estoy aquí» se compartirán.' : 'Tus «Estoy aquí» quedan solo en este teléfono.'); }
 });
-function fitDay() { if (!map.clientWidth) { needFit = true; return; } fit(POIS.filter(function (p) { return p.p === TRIP.p; }).map(function (p) { return p.id; })); }
+function fitDay() { if (!map.clientWidth) { needFit = true; return; } fit(POIS.filter(function (p) { return p.p === TRIP.p || p.p === 'out'; }).map(function (p) { return p.id; })); }
 function goNext() {
   var n = nextRow(); if (!n) return toast('¡Completaron el plan de este día!');
   go('mapa'); centerOn(n.id); openSheet(n.id);

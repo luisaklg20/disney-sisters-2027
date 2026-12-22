@@ -21,7 +21,8 @@ var LANDS = {
   toon: ["Mickey's Toontown", 'dl'], tomo: ['Tomorrowland', 'dl'], swge: ["Star Wars: Galaxy's Edge", 'dl'],
   bvs: ['Buena Vista Street', 'dca'], holly: ['Hollywood Land', 'dca'], aven: ['Avengers Campus', 'dca'],
   cars: ['Cars Land', 'dca'], sfs: ['San Fransokyo Square', 'dca'], pier: ['Pixar Pier', 'dca'],
-  pgp: ['Paradise Gardens Park', 'dca'], griz: ['Grizzly Peak', 'dca']
+  pgp: ['Paradise Gardens Park', 'dca'], griz: ['Grizzly Peak', 'dca'],
+  harbor: ['Harbor Blvd', 'out']
 };
 
 var POIS = [
@@ -133,6 +134,8 @@ var POIS = [
 {id:'f_award',k:'food',p:'dca',l:'holly',n:'Award Wieners',es:'Hot dogs gourmet y papas.',lat:33.807735,lng:-117.918127,pr:2,eco:1},
 {id:'f_smoke',k:'food',p:'dca',l:'griz',n:'Smokejumpers Grill',es:'Hamburguesas y pollo cerca de Soarin\'.',lat:33.8079285397,lng:-117.9196943785,pr:2,eco:1},
 {id:'f_fiddler',k:'food',p:'dca',l:'bvs',n:'Fiddler, Fifer & Practical Cafe',es:'Starbucks del parque: café, desayuno y sándwiches.',lat:33.8078250918,lng:-117.91936303,pr:1,eco:1},
+/* Fuera de los parques: siempre visible en el mapa. q = dirección para Google Maps */
+{id:'f_mcd',k:'food',p:'out',l:'harbor',n:"McDonald's (Harbor Blvd)",es:'1500 S Harbor Blvd, enfrente de la entrada este del resort. A unos 10 minutos a pie de la entrada de los parques.',lat:33.8109,lng:-117.9147,pr:2,eco:1,ap:1,q:"McDonald's, 1500 S Harbor Blvd, Anaheim, CA 92802",note:'Pueden salir y volver a entrar al mismo parque el mismo día con la misma entrada. Calculen cerca de una hora entre ir, comer, pasar seguridad otra vez y volver.'},
 {id:'f_lamplight',k:'food',p:'dca',l:'pier',n:'Lamplight Lounge',es:'Restaurante de Pixar Pier.',lat:33.8053994053,lng:-117.9209410699,pr:3,cl:['2027-01-04','2027-01-29'],note:'Cierra por remodelación desde el 4 de enero de 2027. Suele pedir reserva.'},
 
 /* ---------- Fotos entre hermanas ---------- */
