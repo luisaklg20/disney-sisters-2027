@@ -11,7 +11,7 @@ var TIER = { 1: 'Imprescindible', 2: 'Recomendada', 3: 'Opcional' };
 var KEY = 'dsa2027';
 
 /* ---------- Estado (se guarda solo en este dispositivo) ---------- */
-var DEF = { v: 1, plan: 'con', trip: 'ene', day: 1, me: 0, names: ['Hermana 1', 'Hermana 2', 'Hermana 3'], done: {}, skipped: {}, waits: {}, favs: [[], [], []],
+var DEF = { v: 1, plan: 'con', trip: 'dic', day: 1, me: 0, names: ['Hermana 1', 'Hermana 2', 'Hermana 3'], done: {}, skipped: {}, waits: {}, favs: [[], [], []],
   order: {}, meet: 'ph_castle', checkins: {}, share: false, mode: 'plan', filters: { route: 1, ride: 1, photo: 1, show: 1 }, alerted: {} };
 var S = JSON.parse(JSON.stringify(DEF));
 function load(extra) {
@@ -21,13 +21,14 @@ function load(extra) {
   if (!Array.isArray(S.favs) || S.favs.length !== 3) S.favs = [[], [], []];
   if (!Array.isArray(S.names) || S.names.length !== 3) S.names = DEF.names.slice();
   if (!STRAT[S.plan]) S.plan = 'con';
+  if (S.tv !== 2) { S.trip = 'dic'; S.tv = 2; } // 22 dic: el viaje pasó al 28 y 29; actualiza los teléfonos que ya la habían abierto
   var t = nowLA().date; // el día de la visita, abre solo en el día que toca
   Object.keys(TRIPS).forEach(function (k) { TRIPS[k].days.forEach(function (x, i) { if (x.date === t) { S.trip = k; S.day = i + 1; } }); });
   applyTrip();
 }
 /* Ajusta fecha, horario y cierres a la opción de fechas y al día elegidos */
 function applyTrip() {
-  if (!TRIPS[S.trip]) S.trip = 'ene';
+  if (!TRIPS[S.trip]) S.trip = 'dic';
   if (S.day !== 1 && S.day !== 2) S.day = 1;
   var T = TRIPS[S.trip], D = T.days[S.day - 1];
   TRIP.date = D.date; TRIP.p = D.p; TRIP.label = D.label; TRIP.wm = T.wm; TRIP.hours = {};
@@ -169,7 +170,7 @@ function openSheet(id) {
     h += '<div class="small" style="margin-top:6px">Espera, duración e intensidad son estimaciones para las fechas elegidas.</div>';
   }
   if (p.k === 'show' && p.times) h += '<div class="kv"><div>Horarios<b>' + p.times.map(Engine.fmt).join(' · ') + '</b></div><div>Duración<b>' + p.d + ' min</b></div><div>Fuente<b>' + (p.conf === 'o' ? 'Sitio oficial' : 'Terceros') + '</b></div></div>';
-  if (p.k === 'food') h += '<div class="meta" style="margin-top:6px">Precio estimado: ' + ['', 'snack, menos de $10', 'plato de $13 a $20', 'más de $20'][p.pr] + ' por persona.</div>';
+  if (p.k === 'food') h += '<div class="meta" style="margin-top:6px">Precio estimado: ' + p.pt || ['', 'snack, menos de $10', 'plato de $13 a $20', 'más de $20'][p.pr] + ' por persona.</div>';
   if (p.note) h += '<p class="note"><b>Nota:</b> ' + esc(p.note) + '</p>';
   if (r && !r.done && !r.skipped && r.arrive != null) h += '<p class="note"><b>Parada ' + num + ' del plan.</b> Llegada prevista ' + Engine.fmt(r.arrive) + (r.o.fx != null ? ', empieza ' + Engine.fmt(r.o.fx) : ', saldrían ' + Engine.fmt(r.end)) + '. ' + (r.walk ? r.walk + ' min caminando desde la parada anterior.' : '') + '</p>';
   if (r && r.o.nt) h += '<p class="note">' + esc(r.o.nt) + '</p>';
@@ -477,7 +478,7 @@ var Sync = (function () {
     if (m.t === 'here' && newer('h' + i, m.at)) { if (byId[m.poi]) S.checkins[i] = { poi: m.poi, at: m.at }; else delete S.checkins[i]; return true; }
     if (m.t === 'loc' && newer('l' + i, m.at)) { if (!S.live) S.live = {}; if (m.off) delete S.live[i]; else if (isFinite(m.lat) && isFinite(m.lng)) S.live[i] = { lat: +m.lat, lng: +m.lng, at: m.at }; return true; }
     if (m.t === 'meta' && newer('meta', m.at)) {
-      if (TRIPS[m.trip]) S.trip = m.trip;
+      if (m.tv === 2 && TRIPS[m.trip]) S.trip = m.trip;
       if (byId[m.meet]) S.meet = m.meet;
       if (m.skipped && typeof m.skipped === 'object') { S.skipped = {}; Object.keys(m.skipped).forEach(function (k) { if (byId[k]) S.skipped[k] = 1; }); }
       if (m.waits && typeof m.waits === 'object') { S.waits = {}; Object.keys(m.waits).forEach(function (k) { var n = +m.waits[k]; if (byId[k] && n >= 0 && n <= 300) S.waits[k] = n; }); }
@@ -523,7 +524,7 @@ var Sync = (function () {
     if (what === 'me') { lastT = 0; catchUp(); return hello(); }
     if (what === 'checkins') { var c = S.checkins[S.me]; return send({ t: 'here', p: S.me, poi: c ? c.poi : '' }); }
     if (what === 'delloc') { send({ t: 'here', p: S.me, poi: '' }); return send({ t: 'loc', p: S.me, off: 1 }); }
-    if (what === 'meet' || what === 'waits' || what === 'skipped' || what === 'order' || what === 'trip') return send({ t: 'meta', trip: S.trip, meet: S.meet, skipped: S.skipped, waits: S.waits });
+    if (what === 'meet' || what === 'waits' || what === 'skipped' || what === 'order' || what === 'trip') return send({ t: 'meta', tv: 2, trip: S.trip, meet: S.meet, skipped: S.skipped, waits: S.waits });
   }
   /* GPS en vivo: como mucho un envío cada 4 minutos y solo si se movió más de 30 m (el servicio gratuito limita los mensajes diarios). */
   function loc(g) {
