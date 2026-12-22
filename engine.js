@@ -44,8 +44,8 @@ var Engine = (function () {
         if (row.late) row.end = o.fx + dur;
       } else {
         row.start = arrive + wait; row.end = row.start + dur;
-        var close = ctx.hours[poi.p][1];
-        if (arrive > close) row.closed = true;
+        var hh = ctx.hours[poi.p];
+        if (hh && arrive > hh[1]) row.closed = true;
       }
       t = Math.max(row.end, arrive); prev = poi; rows.push(row);
     });

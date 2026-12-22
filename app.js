@@ -293,7 +293,7 @@ function drawPlan() {
   h += avisosCard() + (S.plan === 'con' ? llCard() : '');
   h += '<div class="row2"><button type="button" class="btn rose" data-act="next">¿A dónde vamos ahora?</button><button type="button" class="btn" data-act="fit">Reorganizar si no llegamos</button><button type="button" class="btn" data-act="reset">Orden original</button></div>';
   R.forEach(function (r) {
-    if (r.poi.p !== park) { park = r.poi.p; h += '<div class="parkhead">' + PARK[park] + '<span>' + Engine.fmt(TRIP.hours[park][0]) + ' a ' + Engine.fmt(TRIP.hours[park][1]) + '</span></div>'; }
+    if (r.poi.p !== park && r.poi.p !== 'out') { park = r.poi.p; h += '<div class="parkhead">' + PARK[park] + '<span>' + Engine.fmt(TRIP.hours[park][0]) + ' a ' + Engine.fmt(TRIP.hours[park][1]) + '</span></div>'; }
     var p = r.poi, cls = 'stop' + (r.done ? ' done' : '') + (r.late || r.closed ? ' late' : ''), m = [];
     h += '<div class="' + cls + '">' + badge(p, r.done ? '✓' : num[r.id]) + '<div>';
     if (r.done) h += '<div class="tm">Hecha</div>';

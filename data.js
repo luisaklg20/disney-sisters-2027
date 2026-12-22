@@ -137,7 +137,7 @@ var POIS = [
 {id:'f_smoke',k:'food',p:'dca',l:'griz',n:'Smokejumpers Grill',es:'Hamburguesas y pollo cerca de Soarin\'.',lat:33.8079285397,lng:-117.9196943785,pr:2,eco:1},
 {id:'f_fiddler',k:'food',p:'dca',l:'bvs',n:'Fiddler, Fifer & Practical Cafe',es:'Starbucks del parque: café, desayuno y sándwiches.',lat:33.8078250918,lng:-117.91936303,pr:1,eco:1},
 /* Fuera de los parques: siempre visible en el mapa. q = dirección para Google Maps */
-{id:'f_mcd',k:'food',p:'out',l:'harbor',n:"McDonald's (Harbor Blvd)",es:'1500 S Harbor Blvd, enfrente de la entrada este del resort. A unos 10 minutos a pie de la entrada de los parques.',lat:33.8109,lng:-117.9147,pr:2,pt:'de $10 a $20',eco:1,ap:1,q:"McDonald's, 1500 S Harbor Blvd, Anaheim, CA 92802",note:'Pueden salir y volver a entrar al mismo parque el mismo día con la misma entrada. Calculen cerca de una hora entre ir, comer, pasar seguridad otra vez y volver.'},
+{id:'f_mcd',k:'food',p:'out',l:'harbor',n:"McDonald's (Harbor Blvd)",es:'1500 S Harbor Blvd, enfrente de la entrada este del resort. A unos 10 minutos a pie de la entrada de los parques. Es el almuerzo del plan los dos días.',lat:33.8109,lng:-117.9147,pr:2,pt:'de $10 a $20',eco:1,ap:1,q:"McDonald's, 1500 S Harbor Blvd, Anaheim, CA 92802",note:'Pueden salir y volver a entrar al mismo parque el mismo día con la misma entrada. Calculen cerca de una hora entre ir, comer, pasar seguridad otra vez y volver.'},
 {id:'f_lamplight',k:'food',p:'dca',l:'pier',n:'Lamplight Lounge',es:'Restaurante de Pixar Pier.',lat:33.8053994053,lng:-117.9209410699,pr:3,cl:['2027-01-04','2027-01-29'],note:'Cierra por remodelación desde el 4 de enero de 2027. Suele pedir reserva.'},
 
 /* ---------- Fotos entre hermanas ---------- */
@@ -212,24 +212,24 @@ var PLANS = {
   con1: [
     ['rsr',{w:30,nt:'Seguridad a las 7:00. En cuanto escaneen las tres entradas, reserven Guardians con Lightning Lane para las tres. Al abrir, directo aquí por la fila normal. Si abre tarde, hagan Luigi o Mater y vuelvan.'}],
     ['ph_cars',{d:10}],
-    ['luigi',{w:15,x:1}],
     ['guardians',{w:12,ll:1}],
     ['c_avengers',{d:35,nt:'Fotos en Avengers Campus. Según tu lista: The Amazing Spider-Man! a las 10:20 y Warriors of Wakanda a las 10:45 (confirmar en la app).'}],
     ['web',{w:12,ll:1,nt:'Si la fila normal es corta, úsenla y guarden la reserva para Toy Story.'}],
-    ['f_auntcass',{d:35,nt:'Pausa y almuerzo temprano en San Fransokyo. No entren a ninguna atracción hasta pasar las 12:00.'}],
+    ['r_bakery',{d:20,nt:'Pausa y baño en San Fransokyo. No entren a ninguna atracción hasta pasar las 12:00.'}],
     ['vq_woc',{fx:715,d:10,nt:'11:55: abrir Virtual Queue y comprobar que salgan las tres. 12:00 en punto: Join. Guarden la función y la zona que les toque.'}],
     ['ph_bridge',{d:8}],
-    ['sh_mickeyholiday',{fx:770,d:15,x:1,nt:'Opcional. 12:50 según tu lista; Mirabel a las 13:20.'}],
+    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 13:30. Lleven las tres entradas: al volver pasan seguridad y las escanean otra vez.'}],
     ['tsmm',{w:12,ll:1}],
     ['incredi',{w:12,ll:1}],
     ['ph_wheel',{d:8}],
-    ['palaround',{w:20,x:1,nt:'Pidan la fila de cabinas fijas (Non-Swinging).'}],
     ['mermaid',{w:5,ll:1,x:1}],
     ['soarin',{w:12,ll:1}],
-    ['r_anim',{d:40,nt:'Descanso bajo techo y con poca luz. A las 16:00 hay baile de Guardians en Avengers Campus, si les apetece.'}],
+    ['r_anim',{d:35,nt:'Descanso bajo techo y con poca luz. A las 16:00 hay baile de Guardians en Avengers Campus, si les apetece.'}],
     ['sh_bvtree',{fx:1010,d:10,nt:'Busquen sitio a las 16:30. Miguel y el Mariachi: 17:15 o 18:15.'}],
     ['f_cocina',{d:45,nt:'Cena.'}],
+    ['palaround',{w:20,x:1,nt:'Pidan la fila de cabinas fijas (Non-Swinging). De noche se ve la bahía iluminada.'}],
     ['mater',{w:20,x:1}],
+    ['luigi',{w:15,x:1}],
     ['c_cars',{d:15,nt:'Cars Land de noche, con los neones encendidos.'}],
     ['sh_woc',{fx:1260,nt:'Vayan a la zona que indique Disney unos 45 minutos antes: 20:15 para la función de las 21:00, o 21:30 para la de las 22:15. Sin cupo, pregunten al personal en Paradise Bay 30 a 45 minutos antes.'}]
   ],
@@ -238,12 +238,11 @@ var PLANS = {
     ['ph_falcon',{d:8}],
     ['falcon',{w:12,ll:1,x:1}],
     ['indy',{w:12,ll:1}],
-    ['jungle',{w:20,x:1}],
     ['pirates',{w:25}],
     ['hmh',{w:12,ll:1,nt:'Si quedan pocos turnos, reserven esta antes que Space Mountain.'}],
-    ['f_veranda',{d:40,nt:'Almuerzo.'}],
+    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 13:15. Vuelvan a la entrada a más tardar a las 13:15 para llegar al desfile.'}],
     ['btmr',{w:10,ll:1}],
-    ['r_tiki',{d:20,x:1,nt:'Pausa sentadas, con un Dole Whip.'}],
+    ['jungle',{w:20,x:1}],
     ['ph_castle',{d:10,nt:'Castillo de día.'}],
     ['sh_parade',{fx:915,nt:'A las 14:30 busquen sitio cerca de "it\'s a small world". Si la pierden, hay otra a las 17:30.'}],
     ['mmrr',{w:12,ll:1}],
@@ -304,12 +303,12 @@ var PLANS = {
 /* Avisos de hora fija por día (minutos desde medianoche, hora de Anaheim). o = opcional */
 var AVISOS = {
   1: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Guardians para las tres.'],
-      [620,'The Amazing Spider-Man! (según tu lista)',1],[645,'Warriors of Wakanda (según tu lista)',1],[690,'Pausa en San Fransokyo. No entrar a ninguna atracción.'],
+      [620,'The Amazing Spider-Man! (según tu lista)',1],[645,'Warriors of Wakanda (según tu lista)',1],[690,'Pausa y baño en San Fransokyo. No entrar a ninguna atracción.'],
       [715,'PRIORITARIO: abrir Virtual Queue de World of Color y comprobar que salgan las tres.'],[720,'Pulsar Join Virtual Queue ahora.'],
-      [770,'Mickey\'s Happy Holidays (según tu lista)',1],[800,'Mirabel (según tu lista)',1],[960,'Baile de Guardians (según tu lista)',1],[990,'Buscar sitio para el encendido del árbol de Buena Vista Street (16:50).'],
+      [730,'Salir a almorzar a McDonald\'s. De vuelta en la entrada hacia las 13:20.'],[800,'Mirabel (según tu lista)',1],[960,'Baile de Guardians (según tu lista)',1],[990,'Buscar sitio para el encendido del árbol de Buena Vista Street (16:50).'],
       [1035,'Miguel y el Mariachi (también 18:15)',1],[1200,'Revisar mañana: horarios, cierres y clima. Cargar los teléfonos.'],[1215,'Ir a la zona de World of Color si su función es la de las 21:00.'],[1290,'Ir a la zona de World of Color si su función es la de las 22:15.']],
   2: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Indiana Jones para las tres.'],
-      [870,'Buscar sitio cerca de "it\'s a small world" para el desfile de las 15:15.'],[1000,'Prepararse para el encendido de "it\'s a small world" (17:00).'],[1165,'Luces del castillo a las 19:30 (otra a las 20:30).'],
+      [705,'Salir a almorzar a McDonald\'s. De vuelta en la entrada antes de las 13:15.'],[870,'Buscar sitio cerca de "it\'s a small world" para el desfile de las 15:15.'],[1000,'Prepararse para el encendido de "it\'s a small world" (17:00).'],[1165,'Luces del castillo a las 19:30 (otra a las 20:30).'],
       [1215,'Buscar sitio en Main Street con vista al castillo para los fuegos de las 21:30.'],[1305,'Ir juntas a Rivers of America para Fantasmic! de las 22:30.']]
 };
 
