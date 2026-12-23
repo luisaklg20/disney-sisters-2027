@@ -12,7 +12,7 @@ var KEY = 'dsa2027';
 
 /* ---------- Estado (se guarda solo en este dispositivo) ---------- */
 var DEF = { v: 1, plan: 'con', trip: 'dic', day: 1, me: 0, names: ['Hermana 1', 'Hermana 2', 'Hermana 3'], done: {}, skipped: {}, waits: {}, favs: [[], [], []],
-  order: {}, meet: 'ph_castle', checkins: {}, share: false, mode: 'plan', filters: { route: 1, ride: 1, photo: 1, show: 1 }, alerted: {} };
+  order: {}, meet: 'ph_castle', checkins: {}, share: false, mode: 'plan', filters: { route: 1 }, alerted: {} };
 var S = JSON.parse(JSON.stringify(DEF));
 function load(extra) {
   try { var raw = localStorage.getItem(KEY); if (raw) Object.assign(S, JSON.parse(raw)); } catch (e) {}
@@ -23,6 +23,7 @@ function load(extra) {
   if (!Array.isArray(S.names) || S.names.length !== 3) S.names = DEF.names.slice();
   if (!STRAT[S.plan]) S.plan = 'con';
   if (S.tv !== 2) { S.trip = 'dic'; S.tv = 2; } // 22 dic: el viaje pasó al 28 y 29; actualiza los teléfonos que ya la habían abierto
+  if (S.uv !== 3) { S.filters = { route: 1 }; S.uv = 3; } // mapa más limpio: solo la ruta, lo demás se activa con los botones
   var t = nowLA().date; // el día de la visita, abre solo en el día que toca
   Object.keys(TRIPS).forEach(function (k) { TRIPS[k].days.forEach(function (x, i) { if (x.date === t) { S.trip = k; S.day = i + 1; } }); });
   applyTrip();
@@ -40,6 +41,8 @@ function applyTrip() {
     p.st = x >= p.cl[0] && x <= p.cl[1] ? 'x' : '';
   });
 }
+/* Punto de encuentro: si el elegido está en el otro parque, usa uno del parque del día */
+function meetId() { var m = byId[S.meet]; return m && m.p === TRIP.p ? S.meet : (TRIP.p === 'dca' ? 'ph_bvtree' : 'ph_castle'); }
 function planKey(d) { return S.plan + (d || S.day); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -113,7 +116,7 @@ function drawMarks() {
     var ll = []; stops().forEach(function (s) { if (!S.skipped[s[0]]) ll.push([byId[s[0]].lat, byId[s[0]].lng]); });
     L.polyline(ll, { color: '#a67c1c', weight: 3, dashArray: '2 8', interactive: false }).addTo(layExtra);
   }
-  if (byId[S.meet]) L.marker([byId[S.meet].lat, byId[S.meet].lng], { interactive: false, zIndexOffset: 800, icon: L.divIcon({ className: 'mkw', html: '<div class="star">★</div>', iconSize: [22, 22], iconAnchor: [26, 26] }) }).addTo(layExtra);
+  if (byId[meetId()]) L.marker([byId[meetId()].lat, byId[meetId()].lng], { interactive: false, zIndexOffset: 800, icon: L.divIcon({ className: 'mkw', html: '<div class="star">★</div>', iconSize: [22, 22], iconAnchor: [26, 26] }) }).addTo(layExtra);
   [0, 1, 2].forEach(function (i) {
     var g = S.live && S.live[i]; if (!g || i === S.me) return;
     L.marker([g.lat, g.lng], { interactive: false, zIndexOffset: 950, icon: L.divIcon({ className: 'mkw', html: '<div class="sis live' + (Date.now() - g.at > 9e5 ? ' old' : '') + '">' + esc((S.names[i] || '?').trim().charAt(0).toUpperCase()) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(layExtra);
@@ -259,13 +262,13 @@ function llNext(x) { return Math.max(x.at, TRIP.hours[TRIP.p][0]) + 120; }
 function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? +m[1] * 60 + +m[2] : null; }
 function avisosCard() {
   var now = nowLA().min, live = isTripDay();
-  return '<details class="card"' + (live ? ' open' : '') + '><summary style="font-weight:600;cursor:pointer">Avisos de hora fija del día ' + S.day + '</summary><ul class="plain">' + (AVISOS[S.day] || []).map(function (v) {
+  return fold('avisos', 'Avisos del día', '<ul class="plain" style="margin-top:0">' + (AVISOS[S.day] || []).map(function (v) {
     return '<li' + (live && v[0] < now - 10 ? ' style="opacity:.45"' : '') + '><b>' + Engine.fmt(v[0]) + '</b> ' + (v[2] ? '<span class="tag">Opcional</span>' : '') + esc(v[1]) + '</li>'; }).join('') +
-    '</ul><p class="small" style="margin:6px 0 0">Esta página solo avisa mientras está abierta. Para que suene el teléfono, usen el calendario o las alarmas.</p></details>';
+    '</ul><p class="small" style="margin:6px 0 0">Esta página solo avisa mientras está abierta. Para que suene el teléfono, usen el calendario o las alarmas.</p>', false);
 }
 function llCard() {
   var rides = POIS.filter(function (p) { return p.k === 'ride' && p.p === TRIP.p && p.ll === 'm' && p.st !== 'x'; }), mine = S.llr.filter(function (x) { return x.date === TRIP.date && byId[x.id]; }), from = myPlace();
-  var h = '<div class="card"><b>Mis reservas de Lightning Lane</b><p class="small" style="margin:2px 0 6px">Anota cada reserva tal como sale en la app de Disneyland. Aquí no se reserva nada.</p>';
+  var h = '<p class="small" style="margin:0 0 6px">Anota cada reserva tal como sale en la app de Disneyland. Aquí no se reserva nada.</p>';
   mine.forEach(function (x) {
     var p = byId[x.id], wk = from ? Engine.walk(from, p) : 12;
     h += '<div style="border-top:1px solid var(--line);padding:8px 0"><b>' + esc(p.n) + '</b><div class="meta">Franja ' + Engine.fmt(x.a) + ' a ' + Engine.fmt(x.b) + ' · reservada ' + Engine.fmt(x.at) + '</div><ul class="plain">' +
@@ -276,50 +279,47 @@ function llCard() {
   });
   h += '<div class="field"><label for="llSel">Atracción</label><select id="llSel">' + rides.map(function (p) { return '<option value="' + p.id + '">' + esc(p.n) + '</option>'; }).join('') + '</select></div>' +
     '<div class="field"><label for="llAt">Reservé a las</label><input type="time" id="llAt"></div>' +
-    '<div class="field"><label for="llA">Franja de</label><input type="time" id="llA"><label for="llB">a</label><input type="time" id="llB"><button type="button" class="btn sm pri" data-act="lladd">Guardar</button></div></div>';
-  return h;
+    '<div class="field"><label for="llA">Franja de</label><input type="time" id="llA"><label for="llB">a</label><input type="time" id="llB"><button type="button" class="btn sm pri" data-act="lladd">Guardar</button></div>';
+  return fold('ll', 'Mis reservas de Lightning Lane' + (mine.length ? ' (' + mine.length + ')' : ''), h, mine.length > 0);
 }
+var OPEN = {};
+function fold(k, title, body, def) { var o = OPEN[k] == null ? !!def : OPEN[k]; return '<details class="card" data-k="' + k + '"' + (o ? ' open' : '') + '><summary style="font-weight:600;cursor:pointer">' + title + '</summary><div style="margin-top:8px">' + body + '</div></details>'; }
 function drawPlan() {
-  var R = rows(), num = routeNum(), h = '', park = '', live = S.mode === 'now';
-  h += '<h2 class="h2">Itinerario</h2><p class="sub">Las horas son estimaciones y se recalculan solas cuando marcan, saltan o anotan esperas.</p>';
-  h += tripPicker() + dayPicker() + '<p class="small" style="margin:0 0 10px">' + esc(TRIPS[S.trip].crowd) + '</p>';
-  h += '<div class="seg" role="group" aria-label="Estrategia"><button type="button" data-plan="sin" class="' + (S.plan === 'sin' ? 'on' : '') + '">Sin Lightning Lane</button><button type="button" data-plan="con" class="' + (S.plan === 'con' ? 'on' : '') + '">Con Lightning Lane</button></div>';
-  h += '<div class="seg" role="group" aria-label="Hora de inicio"><button type="button" data-mode="plan" class="' + (!live ? 'on' : '') + '">Plan desde las 8:00</button><button type="button" data-mode="now" class="' + (live ? 'on' : '') + '">Recalcular desde ahora</button></div>';
-  if (live && !isTripDay()) h += '<p class="small">Usa la hora actual de Anaheim (' + Engine.fmt(nowLA().min) + '). Sirve de simulacro hasta el día de la visita.</p>';
-  h += '<div class="prog">' + ['dca', 'dl'].map(function (pk) {
+  var R = rows(), num = routeNum(), h = '', live = S.mode === 'now', nx = null;
+  R.forEach(function (r) { if (!nx && !r.done && !r.skipped && !r.missed) nx = r; });
+  h += '<h2 class="h2">Tu día</h2>' + dayPicker();
+  if (nx) {
+    var p = nx.poi, lx = S.llr.filter(function (x) { return x.id === nx.id && x.date === TRIP.date; })[0], m = [];
+    if (nx.walk) m.push(nx.walk + ' min a pie');
+    if (p.k === 'ride') m.push('fila de unos ' + nx.wait + ' min');
+    h += '<div class="hero"><div class="lbl">' + (isTripDay() ? 'Ahora toca' : 'Primera parada') + ' · ' + Engine.fmt(nx.o.fx != null ? nx.o.fx : nx.arrive) + '</div><h3>' + esc(p.n) + '</h3>' +
+      (m.length ? '<div class="hm">' + m.join(' · ') + '</div>' : '') +
+      (nx.o.ll ? '<div class="hm"><b>' + (lx ? 'Tu reserva: ' + Engine.fmt(lx.a) + ' a ' + Engine.fmt(lx.b) : 'Con Lightning Lane') + '</b></div>' : '') +
+      (nx.o.nt ? '<p>' + esc(nx.o.nt) + '</p>' : '') +
+      '<div class="acts"><button type="button" class="hb pri" data-done="' + nx.id + '">✓ Hecha</button><button type="button" class="hb" data-act="next">Ver en el mapa</button><button type="button" class="hb" data-skip="' + nx.id + '">Saltar</button></div></div>';
+  } else h += '<div class="hero"><h3>¡Plan del día completado!</h3></div>';
+  h += '<div class="parkhead">' + PARK[TRIP.p] + '<span>' + Engine.fmt(TRIP.hours[TRIP.p][0]) + ' a ' + Engine.fmt(TRIP.hours[TRIP.p][1]) + '</span></div>';
+  R.forEach(function (r) {
+    var p = r.poi, t = r.done ? 'Hecha' : r.skipped ? 'Saltada' : r.missed ? 'Ya pasó' : Engine.fmt(r.o.fx != null ? r.o.fx : r.arrive);
+    h += '<div class="srow' + (r.done || r.skipped || r.missed ? ' off' : '') + (nx && r.id === nx.id ? ' cur' : '') + (r.late ? ' late' : '') + '">' + badge(p, r.done ? '✓' : num[r.id]) +
+      '<button type="button" class="sb" data-open="' + r.id + '"><span class="tm">' + t + (r.o.fx != null && !r.done ? ' · hora fija' : '') + '</span><b>' + esc(p.n) + '</b>' +
+      (r.late ? '<span class="warn">Llegarían ' + (-r.slack) + ' min tarde</span>' : '') + '</button>' +
+      (r.skipped ? '<button type="button" class="ck" data-skip="' + r.id + '" aria-label="Recuperar">↩</button>' : '<button type="button" class="ck' + (r.done ? ' on' : '') + '" data-done="' + r.id + '" aria-label="' + (r.done ? 'Desmarcar' : 'Marcar como hecha') + '">✓</button>') + '</div>';
+  });
+  h += '<p class="small" style="margin:6px 0 14px">Toca una parada para ver detalles. Las horas son estimadas y se ajustan solas.</p>';
+  h += avisosCard() + (S.plan === 'con' ? llCard() : '');
+  var prog = '<div class="prog">' + ['dca', 'dl'].map(function (pk) {
     var all = stops(pk === 'dca' ? 1 : 2).filter(function (s) { return byId[s[0]].k === 'ride'; }), dn = all.filter(function (s) { return S.done[s[0]]; }).length, pc = all.length ? Math.round(dn / all.length * 100) : 0;
     return '<div class="card"><div class="small">' + (pk === 'dl' ? 'Disneyland' : 'California Adventure') + '</div><b>' + pc + '%</b> <span class="small">' + dn + ' de ' + all.length + '</span><div class="bar"><i style="width:' + pc + '%"></i></div></div>';
   }).join('') + '</div>';
-  h += avisosCard() + (S.plan === 'con' ? llCard() : '');
-  h += '<div class="row2"><button type="button" class="btn rose" data-act="next">¿A dónde vamos ahora?</button><button type="button" class="btn" data-act="fit">Reorganizar si no llegamos</button><button type="button" class="btn" data-act="reset">Orden original</button></div>';
-  R.forEach(function (r) {
-    if (r.poi.p !== park && r.poi.p !== 'out') { park = r.poi.p; h += '<div class="parkhead">' + PARK[park] + '<span>' + Engine.fmt(TRIP.hours[park][0]) + ' a ' + Engine.fmt(TRIP.hours[park][1]) + '</span></div>'; }
-    var p = r.poi, cls = 'stop' + (r.done ? ' done' : '') + (r.late || r.closed ? ' late' : ''), m = [];
-    h += '<div class="' + cls + '">' + badge(p, r.done ? '✓' : num[r.id]) + '<div>';
-    if (r.done) h += '<div class="tm">Hecha</div>';
-    else if (r.skipped) h += '<div class="tm">En pendientes</div>';
-    else if (r.missed) h += '<div class="warn">Ya pasó la hora</div>';
-    else h += '<div class="tm">' + Engine.fmt(r.o.fx != null ? r.o.fx : r.arrive) + (r.o.fx != null ? ' · hora fija' : ' → ' + Engine.fmt(r.end)) + '</div>';
-    h += '<h3>' + esc(p.n) + '</h3>';
-    if (!r.done && !r.skipped && !r.missed) {
-      if (r.walk) m.push(r.walk + ' min a pie');
-      if (p.k === 'ride') m.push('fila ' + r.wait + ' min' + (r.manual ? ' (anotada)' : ''));
-      m.push('dura ' + r.dur + ' min');
-      if (r.o.fx != null && r.slack >= 0) m.push('llegan con ' + r.slack + ' min de margen');
-      h += '<div class="meta">' + m.join(' · ') + '</div>';
-      if (r.o.ll) { var lx = S.llr.filter(function (x) { return x.id === r.id && x.date === TRIP.date; })[0]; h += '<span class="tag gold">' + (lx ? 'Reserva ' + Engine.fmt(lx.a) + ' a ' + Engine.fmt(lx.b) : 'Usar Lightning Lane') + '</span>'; }
-      if (p.i >= 4) h += '<span class="tag rose">Intensidad ' + p.i + '/5</span>';
-      if (r.late) h += '<div class="warn">Con este ritmo llegarían ' + (-r.slack) + ' min tarde. Toquen «Reorganizar si no llegamos».</div>';
-      if (r.closed) h += '<div class="warn">El parque ya habría cerrado.</div>';
-      if (r.o.nt) h += '<div class="note">' + esc(r.o.nt) + '</div>';
-    }
-    h += '<div class="acts"><button type="button" class="btn sm' + (r.done ? '' : ' pri') + '" data-done="' + r.id + '">' + (r.done ? 'Desmarcar' : '✓ Hecha') + '</button>';
-    if (!r.done) h += '<button type="button" class="btn sm" data-skip="' + r.id + '">' + (r.skipped ? 'Recuperar' : 'Saltar') + '</button>';
-    h += '<button type="button" class="btn sm" data-open="' + r.id + '">Detalles</button></div></div></div>';
-  });
+  h += fold('mas', 'Más opciones', prog +
+    '<div class="row2"><button type="button" class="btn" data-act="fit">Reorganizar si no llegamos</button><button type="button" class="btn" data-act="reset">Orden original</button></div>' +
+    '<div class="seg" role="group" aria-label="Hora de inicio"><button type="button" data-mode="plan" class="' + (!live ? 'on' : '') + '">Plan desde las 8:00</button><button type="button" data-mode="now" class="' + (live ? 'on' : '') + '">Recalcular desde ahora</button></div>' +
+    '<div class="seg" role="group" aria-label="Estrategia"><button type="button" data-plan="sin" class="' + (S.plan === 'sin' ? 'on' : '') + '">Sin Lightning Lane</button><button type="button" data-plan="con" class="' + (S.plan === 'con' ? 'on' : '') + '">Con Lightning Lane</button></div>' +
+    tripPicker() + '<p class="small" style="margin:0">' + esc(TRIPS[S.trip].crowd) + '</p>');
   var extra = POIS.filter(function (p) { return p.k === 'ride' && p.p === TRIP.p && p.t <= 2 && !num[p.id] && p.st !== 'x'; });
-  if (extra.length) h += '<div class="parkhead">Si sobra tiempo</div>' + extra.map(itemRow).join('');
-  h += '<div class="card"><h3 style="font-size:16px">Cómo usar cada estrategia</h3><ul class="plain">' +
+  if (extra.length) h += fold('extra', 'Si sobra tiempo', extra.map(itemRow).join(''));
+  h += fold('tips', 'Consejos', '<ul class="plain">' +
     '<li><b>Entradas:</b> basta una de 2 días con un parque por día (sin Park Hopper). Cada una necesita entrada y además reserva para ese parque y esa fecha.</li>' +
     '<li><b>Lightning Lane Multi Pass:</b> se compra en la app oficial por persona y por día, y se reserva una atracción a la vez. El precio cambia según la fecha y sube en días de mucha gente. En temporada alta las horas se agotan: tomen la que haya y cambien el orden aquí.</li>' +
     '<li><b>Single Pass:</b> Radiator Springs Racers y Rise of the Resistance se pagan aparte. El plan los hace por fila normal.</li>' +
@@ -328,7 +328,7 @@ function drawPlan() {
     '<li><b>Fila virtual de World of Color:</b> se abre una sola vez, a las 12:00, en la app de Disneyland. Es aparte de Lightning Lane.</li>' +
     '<li><b>Fotos:</b> pidan a los fotógrafos de PhotoPass fotos de las tres y guarden el código al salir de las atracciones con foto. Caducan a los 45 días.</li>' +
     '<li><b>Accesibilidad:</b> Disney ofrece el Disability Access Service (DAS) para quienes no pueden esperar en una fila convencional por una discapacidad del desarrollo. Se solicita gratis por videollamada antes de la visita; los requisitos están en el sitio oficial (enlace en Favoritos).</li>' +
-    '<li><b>Ruido:</b> los fuegos artificiales y Fantasmic! son muy ruidosos. Unos protectores auditivos ayudan si hay sensibilidad al sonido.</li></ul></div>';
+    '<li><b>Ruido:</b> los fuegos artificiales y Fantasmic! son muy ruidosos. Unos protectores auditivos ayudan si hay sensibilidad al sonido.</li></ul>');
   $('v-itinerario').innerHTML = h;
 }
 function itemRow(p) {
@@ -382,7 +382,7 @@ function drawFavs() {
   });
   var pend = Object.keys(S.skipped).map(function (id) { return byId[id]; }).filter(Boolean);
   h += '<div class="parkhead">Pendientes<span>' + pend.length + '</span></div>' + (pend.map(function (p) { return '<div class="item"><button type="button" data-open="' + p.id + '" style="all:unset;cursor:pointer"><h3>' + esc(p.n) + '</h3><div class="meta">' + PARK[p.p] + '</div></button><button type="button" class="btn sm" data-skip="' + p.id + '">Recuperar</button></div>'; }).join('') || '<p class="small">Aquí quedan las paradas que salten.</p>');
-  h += '<div class="parkhead">Punto de encuentro</div><div class="card">Si se separan, vayan aquí. Aparece como una estrella dorada en el mapa.<div class="field"><label for="meetSel">Lugar:</label><select id="meetSel">' + MEET.map(function (id) { return '<option value="' + id + '"' + (S.meet === id ? ' selected' : '') + '>' + esc(byId[id].n) + ' (' + (byId[id].p === 'dl' ? 'Disneyland' : 'DCA') + ')</option>'; }).join('') + '</select></div></div>';
+  h += '<div class="parkhead">Punto de encuentro</div><div class="card">Si se separan, vayan aquí. Aparece como una estrella dorada en el mapa.<div class="field"><label for="meetSel">Lugar:</label><select id="meetSel">' + MEET.map(function (id) { return '<option value="' + id + '"' + (meetId() === id ? ' selected' : '') + '>' + esc(byId[id].n) + ' (' + (byId[id].p === 'dl' ? 'Disneyland' : 'DCA') + ')</option>'; }).join('') + '</select></div></div>';
   h += '<div class="parkhead">Ubicación de cada hermana</div><div class="card">Toca el botón ◎ del mapa para ver tu posición por GPS. Solo funciona si das permiso y no sale de tu teléfono. Para avisar dónde estás, envíala por mensaje cuando tú quieras.';
   h += '<ul class="plain">' + [0, 1, 2].map(function (i) { var c = S.checkins[i]; return '<li><b>' + esc(S.names[i]) + ':</b> ' + (c && byId[c.poi] ? esc(byId[c.poi].n) + ' · ' + new Date(c.at).toLocaleTimeString('es-US', { hour: 'numeric', minute: '2-digit', timeZone: TRIP.tz }) : 'sin registrar') + (S.live && S.live[i] && i !== S.me ? ' · GPS de hace ' + Math.max(0, Math.round((Date.now() - S.live[i].at) / 60000)) + ' min' : '') + '</li>'; }).join('') + '</ul>';
   if (Sync.code()) h += '<div class="field"><input type="checkbox" id="liveCk"' + (S.shareGps ? ' checked' : '') + '><label for="liveCk">Compartir mi GPS en vivo con el grupo</label></div><p class="small" style="margin:4px 0 0">Se envía cifrado, como mucho cada 4 minutos y solo mientras esta casilla esté marcada. «Estoy aquí» también avisa al grupo.</p>';
@@ -409,7 +409,7 @@ function summary() {
     t += '\nDía ' + (k + 1) + ' · ' + x.label + ' · ' + PARK[x.p] + '\n';
     Engine.schedule(stops(k + 1), { byId: byId, start: 480, done: {}, skipped: S.skipped, waits: {}, hours: TRIP.hours, wm: TRIP.wm }).forEach(function (r) { if (r.skipped) return; t += Engine.fmt(r.o.fx != null ? r.o.fx : r.arrive) + '  ' + r.poi.n + '\n'; });
   });
-  return t + '\nPunto de encuentro: ' + byId[S.meet].n + '\nHoras estimadas; confirmar en la app oficial.';
+  return t + '\nPunto de encuentro: ' + byId[meetId()].n + '\nHoras estimadas; confirmar en la app oficial.';
 }
 function renderAll() { applyTrip(); drawMarks(); drawPlan(); drawRides(); drawFood(); drawFavs(); $('whoBtn').textContent = S.names[S.me]; tick(); }
 function changed(what, id) { save(); renderAll(); Sync.push(what, id); }
@@ -460,6 +460,7 @@ document.querySelector('main').addEventListener('click', function (e) {
     if (a === 'wipe') { var nm = S.names, me = S.me; S = JSON.parse(JSON.stringify(DEF)); S.names = nm; S.me = me; changed('wipe'); return toast('Progreso borrado en este teléfono.'); }
   }
 });
+document.querySelector('main').addEventListener('toggle', function (e) { var k = e.target && e.target.dataset && e.target.dataset.k; if (k) OPEN[k] = e.target.open; }, true);
 document.querySelector('main').addEventListener('change', function (e) {
   if (e.target.id === 'meetSel') { S.meet = e.target.value; changed('meet'); }
   if (e.target.id === 'liveCk') { S.shareGps = e.target.checked; save(); if (S.shareGps) { if (gpsWatch == null) toggleGps(); else Sync.loc(gps); toast('Compartiendo tu GPS con el grupo.'); } else { Sync.locOff(); toast('Dejaste de compartir tu GPS.'); } return; }
