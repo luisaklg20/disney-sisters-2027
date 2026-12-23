@@ -314,7 +314,7 @@ function drawPlan() {
   }).join('') + '</div>';
   h += fold('mas', 'Más opciones', prog +
     '<div class="row2"><button type="button" class="btn" data-act="fit">Reorganizar si no llegamos</button><button type="button" class="btn" data-act="reset">Orden original</button></div>' +
-    '<div class="seg" role="group" aria-label="Hora de inicio"><button type="button" data-mode="plan" class="' + (!live ? 'on' : '') + '">Plan desde las 8:00</button><button type="button" data-mode="now" class="' + (live ? 'on' : '') + '">Recalcular desde ahora</button></div>' +
+    '<div class="seg" role="group" aria-label="Hora de inicio"><button type="button" data-mode="plan" class="' + (!live ? 'on' : '') + '">Plan desde las 8:00 a. m.</button><button type="button" data-mode="now" class="' + (live ? 'on' : '') + '">Recalcular desde ahora</button></div>' +
     '<div class="seg" role="group" aria-label="Estrategia"><button type="button" data-plan="sin" class="' + (S.plan === 'sin' ? 'on' : '') + '">Sin Lightning Lane</button><button type="button" data-plan="con" class="' + (S.plan === 'con' ? 'on' : '') + '">Con Lightning Lane</button></div>' +
     tripPicker() + '<p class="small" style="margin:0">' + esc(TRIPS[S.trip].crowd) + '</p>');
   var extra = POIS.filter(function (p) { return p.k === 'ride' && p.p === TRIP.p && p.t <= 2 && !num[p.id] && p.st !== 'x'; });
@@ -325,7 +325,7 @@ function drawPlan() {
     '<li><b>Single Pass:</b> Radiator Springs Racers y Rise of the Resistance se pagan aparte. El plan los hace por fila normal.</li>' +
     '<li><b>Sin Lightning Lane:</b> si no alcanza el tiempo, toquen «Reorganizar si no llegamos» y la app aparta primero lo menos importante.</li>' +
     '<li><b>Noches:</b> World of Color es el día 1; fuegos artificiales y Fantasmic!, el día 2. Ya no coinciden.</li>' +
-    '<li><b>Fila virtual de World of Color:</b> se abre una sola vez, a las 12:00, en la app de Disneyland. Es aparte de Lightning Lane.</li>' +
+    '<li><b>Fila virtual de World of Color:</b> se abre una sola vez, a las 12:00 p. m., en la app de Disneyland. Es aparte de Lightning Lane.</li>' +
     '<li><b>Fotos:</b> pidan a los fotógrafos de PhotoPass fotos de las tres y guarden el código al salir de las atracciones con foto. Caducan a los 45 días.</li>' +
     '<li><b>Accesibilidad:</b> Disney ofrece el Disability Access Service (DAS) para quienes no pueden esperar en una fila convencional por una discapacidad del desarrollo. Se solicita gratis por videollamada antes de la visita; los requisitos están en el sitio oficial (enlace en Favoritos).</li>' +
     '<li><b>Ruido:</b> los fuegos artificiales y Fantasmic! son muy ruidosos. Unos protectores auditivos ayudan si hay sensibilidad al sonido.</li></ul>');
@@ -397,7 +397,7 @@ function drawFavs() {
     '<li><span class="tag ok">Publicado</span> 28 y 29 de diciembre: California Adventure 8:00 a. m. a 11:00 p. m.; Disneyland 8:00 a. m. a 12:00 a. m. · 3 y 4 de enero: California Adventure 8:00 a. m. a 10:00 p. m.; Disneyland 8:00 a. m. a 11:00 p. m.</li>' +
     '<li><span class="tag ok">Confirmado</span> Cerradas el 4 de enero: Snow White\'s Enchanted Wish y Pinocchio\'s Daring Journey (hasta el 7). Lamplight Lounge cierra desde ese día. Para el 28 y 29 de diciembre no encontré cierres anunciados.</li>' +
     '<li><span class="tag ok">Confirmado</span> Desfile 3:15 y 5:30 p. m., fuegos artificiales 9:30 p. m. y Fantasmic! 9:00 y 10:30 p. m., según el sitio oficial para la temporada.</li>' +
-    '<li><span class="tag x">Por verificar</span> World of Color – Season of Light 9:00 y 10:15 p. m. en el sitio oficial; otra fuente dice 10:30. Autopia podría cerrar a inicios de 2027.</li>' +
+    '<li><span class="tag x">Por verificar</span> World of Color – Season of Light 9:00 y 10:15 p. m. en el sitio oficial; otra fuente dice 10:30 p. m. Autopia podría cerrar a inicios de 2027.</li>' +
     '<li><span class="tag">Estimado</span> Esperas (y su aumento por afluencia), duración, intensidad, minutos caminando y precios. Las caminatas se calculan en línea recta con un 35 % extra.</li>' +
     '<li><span class="tag">Fuente</span> Mapa de OpenStreetMap. Coordenadas de themeparks.wiki. Cierres: Disney Tourist Blog, Mickey Visit y Undercover Tourist. Revisado el 22 de diciembre de 2026.</li></ul></div>';
   h += '<div class="acts"><button type="button" class="btn sm" data-act="wipe">Borrar todo mi progreso de este teléfono</button></div>';

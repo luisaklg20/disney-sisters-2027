@@ -92,14 +92,14 @@ var POIS = [
 {id:'sh_parade',k:'show',p:'dl',l:'main',n:'A Christmas Fantasy Parade',es:'Desfile navideño con personajes, soldados de juguete, renos y Santa al final. Dura unos 40 minutos.',lat:33.810504,lng:-117.918515,times:[915,1050],d:40,conf:'o',note:'Horario del sitio oficial: 3:15 y 5:30 p. m. El recorrido va entre "it\'s a small world" y Main Street.'},
 {id:'sh_fireworks',k:'show',p:'dl',l:'main',n:'"Believe… In Holiday Magic" Fireworks',es:'Fuegos artificiales navideños con "nieve" en Main Street, frente a small world y en Rivers of America. 15 minutos. Muy ruidosos.',lat:33.8123896,lng:-117.9189732,times:[1290],d:15,conf:'o',note:'Horario del sitio oficial: 9:30 p. m. Se cancelan si hay viento.'},
 {id:'sh_fantasmic',k:'show',p:'dl',l:'nos',n:'Fantasmic!',es:'Show nocturno sobre el agua con Mickey, proyecciones, fuego y un dragón. Unos 27 minutos, de pie.',lat:33.811687,lng:-117.921151,times:[1260,1350],d:27,conf:'o',note:'Horario del sitio oficial: 9:00 y 10:30 p. m. Puede cancelarse por viento o fallas.'},
-{id:'sh_woc',k:'show',p:'dca',l:'pgp',n:'World of Color – Season of Light',es:'Versión navideña de World of Color: fuentes, luces y villancicos sobre la bahía. 23 minutos.',lat:33.80564575,lng:-117.9214083,times:[1260,1335],d:23,conf:'o',note:'Sitio oficial: 9:00 y 10:15 p. m. La zona reservada pide fila virtual (se abre a las 12:00 en la app). Con cupo, Disney avisa unos 45 minutos antes para entrar por el acceso azul o amarillo. Sin cupo, hay zonas libres alrededor de Paradise Bay por orden de llegada.'},
+{id:'sh_woc',k:'show',p:'dca',l:'pgp',n:'World of Color – Season of Light',es:'Versión navideña de World of Color: fuentes, luces y villancicos sobre la bahía. 23 minutos.',lat:33.80564575,lng:-117.9214083,times:[1260,1335],d:23,conf:'o',note:'Sitio oficial: 9:00 y 10:15 p. m. La zona reservada pide fila virtual (se abre a las 12:00 p. m. en la app). Con cupo, Disney avisa unos 45 minutos antes para entrar por el acceso azul o amarillo. Sin cupo, hay zonas libres alrededor de Paradise Bay por orden de llegada.'},
 {id:'sh_winter',k:'show',p:'dl',l:'fant',n:'Wintertime Enchantment at Sleeping Beauty\'s Winter Castle',es:'El castillo se enciende con luces de hielo y nieve al anochecer. Momento breve y precioso para fotos.',lat:33.81269609,lng:-117.9189626,times:[1170,1230],d:8,conf:'t',note:'7:30 y 8:30 p. m. según varias guías de la temporada. Basta llegar 5 minutos antes.'},
 {id:'sh_smalllights',k:'show',p:'dl',l:'fant',n:'"it\'s a small world" Holiday Lighting',es:'Encendido de las luces navideñas de la fachada y proyecciones cada 15 minutos después de oscurecer.',lat:33.81414244,lng:-117.9179174,times:[1020],d:5,conf:'t',note:'Encendido de la fachada a las 5:00 p. m. Después, proyecciones a las 6:15, 7:00, 8:00, 10:00 y 10:45 p. m., según una guía de la temporada.'},
 {id:'sh_viva',k:'show',p:'dca',l:'holly',n:'Disney ¡Viva Navidad! Street Party',es:'Fiesta callejera con música latina, mariachi, samba y los Tres Caballeros.',lat:33.807667,lng:-117.917885,conf:'v',note:'Varias funciones al día; horario en la app.'},
 {id:'sh_mickeyholiday',k:'show',p:'dca',l:'pgp',n:"Mickey's Happy Holidays",es:'Mini desfile con Mickey y sus amigos vestidos de fiesta.',lat:33.806115,lng:-117.920878,conf:'t',note:'11:15 a. m., 12:50 y 3:00 p. m. según calendario de terceros.'},
 {id:'sh_bvtree',k:'show',p:'dca',l:'bvs',n:'Buena Vista Street Holiday Tree Lighting',es:'Encendido del árbol de Buena Vista Street al atardecer.',lat:33.80781,lng:-117.918845,times:[1010],d:10,conf:'v',note:'4:50 p. m. según tu lista. Confírmalo en la app esa mañana.'},
 
-{id:'vq_woc',k:'show',p:'dca',l:'pgp',n:'Fila virtual de World of Color (en la app de Disneyland)',es:'A las 12:00 en punto se abre la única fila virtual del día para la zona reservada de World of Color. Se pide desde la app de Disneyland, para las tres a la vez.',lat:33.8058,lng:-117.9209,times:[720],d:5,conf:'o',note:'A las 11:55 abran Virtual Queue en la app y comprueben que salgan las tres. A las 12:00 pulsen Join. No estén dentro de una atracción a esa hora. Es aparte de Lightning Lane.'},
+{id:'vq_woc',k:'show',p:'dca',l:'pgp',n:'Fila virtual de World of Color (en la app de Disneyland)',es:'A las 12:00 p. m. en punto se abre la única fila virtual del día para la zona reservada de World of Color. Se pide desde la app de Disneyland, para las tres a la vez.',lat:33.8058,lng:-117.9209,times:[720],d:5,conf:'o',note:'A las 11:55 a. m. abran Virtual Queue en la app y comprueben que salgan las tres. A las 12:00 p. m. pulsen Join. No estén dentro de una atracción a esa hora. Es aparte de Lightning Lane.'},
 
 /* ---------- Comida: Disneyland ---------- */
 {id:'f_alien',k:'food',p:'dl',l:'tomo',n:'Alien Pizza Planet',es:'Pizza por porción, pastas y ensaladas. De lo más económico para cenar.',lat:33.8117081571,lng:-117.9168865347,pr:2,eco:1},
@@ -210,60 +210,60 @@ var SHOPS = [
 var STRAT = { sin: 'Sin Lightning Lane', con: 'Con Lightning Lane' };
 var PLANS = {
   con1: [
-    ['rsr',{w:30,nt:'Seguridad a las 7:00. En cuanto escaneen las tres entradas, reserven Guardians con Lightning Lane para las tres. Al abrir, directo aquí por la fila normal. Si abre tarde, hagan Luigi o Mater y vuelvan.'}],
+    ['rsr',{w:30,nt:'Seguridad a las 7:00 a. m. En cuanto escaneen las tres entradas, reserven Guardians con Lightning Lane para las tres. Al abrir, directo aquí por la fila normal. Si abre tarde, hagan Luigi o Mater y vuelvan.'}],
     ['ph_cars',{d:10}],
     ['guardians',{w:12,ll:1}],
-    ['c_avengers',{d:35,nt:'Fotos en Avengers Campus. Según tu lista: The Amazing Spider-Man! a las 10:20 y Warriors of Wakanda a las 10:45 (confirmar en la app).'}],
+    ['c_avengers',{d:35,nt:'Fotos en Avengers Campus. Según tu lista: The Amazing Spider-Man! a las 10:20 a. m. y Warriors of Wakanda a las 10:45 a. m. (confirmar en la app).'}],
     ['web',{w:12,ll:1,nt:'Si la fila normal es corta, úsenla y guarden la reserva para Toy Story.'}],
-    ['r_bakery',{d:20,nt:'Pausa y baño en San Fransokyo. No entren a ninguna atracción hasta pasar las 12:00.'}],
-    ['vq_woc',{fx:715,d:10,nt:'11:55: abrir Virtual Queue y comprobar que salgan las tres. 12:00 en punto: Join. Guarden la función y la zona que les toque.'}],
+    ['r_bakery',{d:20,nt:'Pausa y baño en San Fransokyo. No entren a ninguna atracción hasta pasar las 12:00 p. m.'}],
+    ['vq_woc',{fx:715,d:10,nt:'11:55: abrir Virtual Queue y comprobar que salgan las tres. 12:00 p. m. en punto: Join. Guarden la función y la zona que les toque.'}],
     ['ph_bridge',{d:8}],
-    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 13:30. Lleven las tres entradas: al volver pasan seguridad y las escanean otra vez.'}],
+    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 1:30 p. m. Lleven las tres entradas: al volver pasan seguridad y las escanean otra vez.'}],
     ['tsmm',{w:12,ll:1}],
     ['incredi',{w:12,ll:1}],
     ['ph_wheel',{d:8}],
     ['mermaid',{w:5,ll:1,x:1}],
     ['soarin',{w:12,ll:1}],
-    ['r_anim',{d:35,nt:'Descanso bajo techo y con poca luz. A las 16:00 hay baile de Guardians en Avengers Campus, si les apetece.'}],
-    ['sh_bvtree',{fx:1010,d:10,nt:'Busquen sitio a las 16:30. Miguel y el Mariachi: 17:15 o 18:15.'}],
+    ['r_anim',{d:35,nt:'Descanso bajo techo y con poca luz. A las 4:00 p. m. hay baile de Guardians en Avengers Campus, si les apetece.'}],
+    ['sh_bvtree',{fx:1010,d:10,nt:'Busquen sitio a las 4:30 p. m. Miguel y el Mariachi: 5:15 p. m. o 6:15 p. m.'}],
     ['f_cocina',{d:45,nt:'Cena.'}],
     ['palaround',{w:20,x:1,nt:'Pidan la fila de cabinas fijas (Non-Swinging). De noche se ve la bahía iluminada.'}],
     ['mater',{w:20,x:1}],
     ['luigi',{w:15,x:1}],
     ['c_cars',{d:15,nt:'Cars Land de noche, con los neones encendidos.'}],
-    ['sh_woc',{fx:1260,nt:'Vayan a la zona que indique Disney unos 45 minutos antes: 20:15 para la función de las 21:00, o 21:30 para la de las 22:15. Sin cupo, pregunten al personal en Paradise Bay 30 a 45 minutos antes.'}]
+    ['sh_woc',{fx:1260,nt:'Vayan a la zona que indique Disney unos 45 minutos antes: 8:15 p. m. para la función de las 9:00 p. m., o 9:30 p. m. para la de las 10:15 p. m. Sin cupo, pregunten al personal en Paradise Bay 30 a 45 minutos antes.'}]
   ],
   con2: [
-    ['rise',{w:40,nt:'Seguridad a las 7:00. En cuanto escaneen las tres entradas, reserven Indiana Jones con Lightning Lane para las tres. Al abrir, directo aquí por la fila normal. Si está cerrada, foto del Halcón y Smugglers Run.'}],
+    ['rise',{w:40,nt:'Seguridad a las 7:00 a. m. En cuanto escaneen las tres entradas, reserven Indiana Jones con Lightning Lane para las tres. Al abrir, directo aquí por la fila normal. Si está cerrada, foto del Halcón y Smugglers Run.'}],
     ['ph_falcon',{d:8}],
     ['falcon',{w:12,ll:1,x:1}],
     ['indy',{w:12,ll:1}],
     ['pirates',{w:25}],
     ['hmh',{w:12,ll:1,nt:'Si quedan pocos turnos, reserven esta antes que Space Mountain.'}],
-    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 13:15. Vuelvan a la entrada a más tardar a las 13:15 para llegar al desfile.'}],
+    ['f_mcd',{d:35,nt:'Almuerzo fuera del parque. Antes de salir, miren en la app que ninguna reserva de Lightning Lane venza antes de las 1:15 p. m. Vuelvan a la entrada a más tardar a las 1:15 p. m. para llegar al desfile.'}],
     ['btmr',{w:10,ll:1}],
     ['jungle',{w:20,x:1}],
     ['ph_castle',{d:10,nt:'Castillo de día.'}],
-    ['sh_parade',{fx:915,nt:'A las 14:30 busquen sitio cerca de "it\'s a small world". Si la pierden, hay otra a las 17:30.'}],
+    ['sh_parade',{fx:915,nt:'A las 2:30 p. m. busquen sitio cerca de "it\'s a small world". Si la pierden, hay otra a las 5:30 p. m.'}],
     ['mmrr',{w:12,ll:1}],
     ['ph_minnie',{d:10}],
-    ['sh_smalllights',{fx:1020,nt:'Estén listas a las 16:40 frente a la fachada.'}],
+    ['sh_smalllights',{fx:1020,nt:'Estén listas a las 4:40 p. m. frente a la fachada.'}],
     ['small',{w:10,ll:1,x:1}],
     ['space',{w:12,ll:1}],
     ['buzz',{w:8,ll:1,x:1}],
     ['f_alien',{d:40,nt:'Cena en Tomorrowland.'}],
-    ['sh_winter',{fx:1170,nt:'Luces y nieve en el castillo a las 19:30. Hay otra función a las 20:30.'}],
-    ['ph_tree',{d:10,nt:'A las 20:15 busquen un sitio permitido en Main Street con vista al castillo. Foto del árbol mientras esperan.'}],
+    ['sh_winter',{fx:1170,nt:'Luces y nieve en el castillo a las 7:30 p. m. Hay otra función a las 8:30 p. m.'}],
+    ['ph_tree',{d:10,nt:'A las 8:15 p. m. busquen un sitio permitido en Main Street con vista al castillo. Foto del árbol mientras esperan.'}],
     ['sh_fireworks',{fx:1290,nt:'Al terminar, sigan juntas la ruta que indique el personal hacia Rivers of America.'}],
-    ['sh_fantasmic',{fx:1350,nt:'Sujeto a espacio. Si están cansadas: Fantasmic! a las 21:00 y los fuegos desde el río.'}]
+    ['sh_fantasmic',{fx:1350,nt:'Sujeto a espacio. Si están cansadas: Fantasmic! a las 9:00 p. m. y los fuegos desde el río.'}]
   ],
   sin1: [
-    ['rsr',{w:25,nt:'Estén en la entrada a las 7:30. Al abrir, vayan directo aquí.'}],
+    ['rsr',{w:25,nt:'Estén en la entrada a las 7:30 a. m. Al abrir, vayan directo aquí.'}],
     ['ph_cars',{d:8}],
     ['guardians',{w:30}],
     ['web',{w:40}],
     ['f_auntcass',{d:45,nt:'Almuerzo. Al lado está el puente rojo.'}],
-    ['vq_woc',{fx:715,d:10,nt:'11:55: abrir Virtual Queue. 12:00 en punto: Join.'}],
+    ['vq_woc',{fx:715,d:10,nt:'11:55: abrir Virtual Queue. 12:00 p. m. en punto: Join.'}],
     ['ph_bridge',{d:8}],
     ['soarin',{w:40}],
     ['incredi',{w:35}],
@@ -279,7 +279,7 @@ var PLANS = {
     ['sh_woc',{fx:1260,nt:'Vayan a la zona que indique Disney unos 45 minutos antes de su función.'}]
   ],
   sin2: [
-    ['peterpan',{w:15,nt:'Estén en la entrada a las 7:30 y vayan directo aquí al abrir.'}],
+    ['peterpan',{w:15,nt:'Estén en la entrada a las 7:30 a. m. y vayan directo aquí al abrir.'}],
     ['alice',{w:10,x:1}],
     ['space',{w:35}],
     ['ph_castle',{d:10}],
@@ -302,14 +302,14 @@ var PLANS = {
 
 /* Avisos de hora fija por día (minutos desde medianoche, hora de Anaheim). o = opcional */
 var AVISOS = {
-  1: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Guardians para las tres.'],
+  1: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 a. m. si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Guardians para las tres.'],
       [620,'The Amazing Spider-Man! (según tu lista)',1],[645,'Warriors of Wakanda (según tu lista)',1],[690,'Pausa y baño en San Fransokyo. No entrar a ninguna atracción.'],
       [715,'PRIORITARIO: abrir Virtual Queue de World of Color y comprobar que salgan las tres.'],[720,'Pulsar Join Virtual Queue ahora.'],
-      [730,'Salir a almorzar a McDonald\'s. De vuelta en la entrada hacia las 13:20.'],[800,'Mirabel (según tu lista)',1],[960,'Baile de Guardians (según tu lista)',1],[990,'Buscar sitio para el encendido del árbol de Buena Vista Street (16:50).'],
-      [1035,'Miguel y el Mariachi (también 18:15)',1],[1200,'Revisar mañana: horarios, cierres y clima. Cargar los teléfonos.'],[1215,'Ir a la zona de World of Color si su función es la de las 21:00.'],[1290,'Ir a la zona de World of Color si su función es la de las 22:15.']],
-  2: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Indiana Jones para las tres.'],
-      [705,'Salir a almorzar a McDonald\'s. De vuelta en la entrada antes de las 13:15.'],[870,'Buscar sitio cerca de "it\'s a small world" para el desfile de las 15:15.'],[1000,'Prepararse para el encendido de "it\'s a small world" (17:00).'],[1165,'Luces del castillo a las 19:30 (otra a las 20:30).'],
-      [1215,'Buscar sitio en Main Street con vista al castillo para los fuegos de las 21:30.'],[1305,'Ir juntas a Rivers of America para Fantasmic! de las 22:30.']]
+      [730,'Salir a almorzar a McDonald\'s. De vuelta en la entrada hacia las 1:20 p. m.'],[800,'Mirabel (según tu lista)',1],[960,'Baile de Guardians (según tu lista)',1],[990,'Buscar sitio para el encendido del árbol de Buena Vista Street (4:50 p. m.).'],
+      [1035,'Miguel y el Mariachi (también 6:15 p. m.)',1],[1200,'Revisar mañana: horarios, cierres y clima. Cargar los teléfonos.'],[1215,'Ir a la zona de World of Color si su función es la de las 9:00 p. m.'],[1290,'Ir a la zona de World of Color si su función es la de las 10:15 p. m.']],
+  2: [[360,'Desayuno y salida. McDonald\'s de Harbor Blvd hacia las 6:10 a. m. si queda de camino.'],[420,'Llegar a seguridad.'],[450,'¿Ya entraron? Al escanear las tres entradas, reservar Indiana Jones para las tres.'],
+      [705,'Salir a almorzar a McDonald\'s. De vuelta en la entrada antes de las 1:15 p. m.'],[870,'Buscar sitio cerca de "it\'s a small world" para el desfile de las 3:15 p. m.'],[1000,'Prepararse para el encendido de "it\'s a small world" (5:00 p. m.).'],[1165,'Luces del castillo a las 7:30 p. m. (otra a las 8:30 p. m.).'],
+      [1215,'Buscar sitio en Main Street con vista al castillo para los fuegos de las 9:30 p. m.'],[1305,'Ir juntas a Rivers of America para Fantasmic! de las 10:30 p. m.']]
 };
 
 var MEET = ['ph_castle','ph_tree','w_plaza','ph_small','ph_falcon','ph_bvtree','ph_cars','ph_wheel','r_first'];
